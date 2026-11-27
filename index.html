@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomoć i podrška u Njemačkoj</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #263445;
+            line-height: 1.7;
+        }
+
+        a { text-decoration: none; }
+
+        header {
+            background-color: #102b4e;
+            color: white;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        header h1 { font-size: 23px; }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: #ef4444; }
+
+        #pocetna {
+            background-color: #102b4e;
+            color: white;
+            padding: 110px 10%;
+            text-align: center;
+        }
+
+        #pocetna h2 {
+            font-size: 42px;
+            max-width: 800px;
+            margin: 0 auto 25px;
+            line-height: 1.2;
+        }
+
+        #pocetna p {
+            max-width: 700px;
+            margin: 15px auto;
+            color: #dce5ef;
+            font-size: 17px;
+        }
+
+        .kontakt-gumb {
+            display: inline-block;
+            margin-top: 30px;
+            background-color: #e63946;
+            color: white;
+            padding: 15px 32px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .kontakt-gumb:hover {
+            background-color: #c62836;
+            transform: translateY(-3px);
+        }
+
+        .kontakt-popup {
+            display: none;
+            max-width: 380px;
+            margin: 30px auto 0;
+            padding: 30px;
+            background-color: white;
+            color: #102b4e;
+            border-radius: 12px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+        }
+
+        .kontakt-popup.aktivan {
+            display: block;
+            animation: pojavljivanje 0.3s ease;
+        }
+
+        .kontakt-popup h3 { margin-bottom: 12px; }
+
+        .kontakt-popup p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .kontakt-popup a {
+            display: block;
+            background-color: #102b4e;
+            color: white;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .kontakt-popup a:hover { background-color: #e63946; }
+
+        #zatvoriPopup {
+            margin-top: 12px;
+            border: none;
+            background: none;
+            color: #e63946;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        @keyframes pojavljivanje {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section { padding: 80px 10%; }
+
+        section h2 {
+            font-size: 32px;
+            color: #102b4e;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        section p {
+            max-width: 800px;
+            margin: 15px auto;
+            text-align: center;
+            color: #5b6573;
+            font-size: 16px;
+        }
+
+        #o-meni { background-color: white; }
+
+        #usluge {
+            background-color: #f5f7fa;
+            padding: 90px 10%;
+        }
+
+        #usluge h2 { margin-bottom: 15px; }
+
+        .usluge-opis {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 45px;
+            color: #64748b;
+        }
+
+        .usluge-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .usluga-kartica {
+            background-color: white;
+            padding: 35px 28px;
+            border-radius: 12px;
+            border: 1px solid #e5eaf0;
+            border-bottom: 4px solid #e63946;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .usluga-kartica:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(16, 43, 78, 0.10);
+        }
+
+        .usluga-broj {
+            color: #e63946;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .usluga-kartica h3 {
+            color: #102b4e;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .usluga-kartica p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.7;
+            text-align: left;
+            margin: 0;
+        }
+
+        #kontakt { background-color: white; text-align: center; }
+
+        #kontakt p { margin: 20px auto; }
+
+        #kontakt strong { color: #102b4e; }
+
+        #kontakt a {
+            color: #e63946;
+            font-weight: bold;
+        }
+
+        #kontakt a:hover { text-decoration: underline; }
+
+        footer {
+            background-color: #102b4e;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        footer p { color: white; }
+
+        @media (max-width: 950px) {
+            .usluge-container { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 5%;
+            }
+
+            nav { justify-content: center; gap: 15px; }
+
+            #pocetna { padding: 80px 6%; }
+
+            #pocetna h2 { font-size: 32px; }
+
+            section { padding: 60px 7%; }
+
+            section h2 { font-size: 27px; }
+        }
+
+        @media (max-width: 600px) {
+            #usluge { padding: 60px 6%; }
+            .usluge-container { grid-template-columns: 1fr; }
+            .usluga-kartica { padding: 28px 24px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Pomoć i podrška u Njemačkoj</h1>
+        <nav>
+            <a href="#pocetna">Početna</a>
+            <a href="#o-meni">O meni</a>
+            <a href="#usluge">Što nudim</a>
+            <a href="#kontakt">Kontakt</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="pocetna">
+            <h2>Vaša podrška za administraciju u Njemačkoj</h2>
+
+            <p>
+                Živite u Njemačkoj, a potrebna vam je pomoć s dokumentima,
+                prijavama ili službenom komunikacijom?
+            </p>
+
+            <p>
+                Pomažem ljudima iz balkanskih država da lakše riješe
+                administrativne zadatke i dokumentaciju u Njemačkoj.
+            </p>
+
+            <p>
+                Od početne pripreme i savjetovanja do završetka prijave
+                i slanja dokumentacije – tu sam da vam pomognem.
+            </p>
+
+            <button id="kontaktBtn" class="kontakt-gumb" type="button">
+                Kontaktirajte me →
+            </button>
+
+            <div id="kontaktPopup" class="kontakt-popup" aria-hidden="true">
+                <h3>Kako vam mogu pomoći?</h3>
+                <p>Odaberite način na koji me želite kontaktirati.</p>
+
+                <!-- Zamijenite adresu e-pošte i WhatsApp broj svojim podacima. -->
+                <a href="mailto:vas@email.com">Pošalji e-mail</a>
+                <a href="https://wa.me/49123456789" target="_blank" rel="noopener noreferrer">
+                    Kontaktiraj putem WhatsAppa
+                </a>
+
+                <button id="zatvoriPopup" type="button">Zatvori ✕</button>
+            </div>
+        </section>
+
+        <section id="o-meni">
+            <h2>O meni</h2>
+
+            <p>
+                Pozdrav! Bavim se pružanjem administrativne pomoći osobama
+                s Balkana koje žive i rade u Njemačkoj.
+            </p>
+
+            <p>
+                Moj cilj je olakšati vam snalaženje u njemačkoj administraciji,
+                pomoći u razumijevanju potrebnih dokumenata i uštedjeti vaše vrijeme.
+            </p>
+
+            <p>
+                Svakom klijentu pristupam individualno, uz pažnju,
+                razumijevanje i profesionalnost.
+            </p>
+        </section>
+
+        <section id="usluge">
+            <h2>Što nudim</h2>
+
+            <p class="usluge-opis">
+                Pružam jednostavnu i pouzdanu administrativnu pomoć
+                osobama s Balkana koje žive u Njemačkoj.
+                Od prvog pitanja do završetka postupka.
+            </p>
+
+            <div class="usluge-container">
+                <article class="usluga-kartica">
+                    <div class="usluga-broj">01 / KOMUNIKACIJA</div>
+                    <h3>Odgovaranje na e-mailove</h3>
+                    <p>
+                        Pomoć u razumijevanju, pisanju i odgovaranju
+                        na službene i poslovne e-mailove na njemačkom jeziku.
+                    </p>
+                </article>
+
+                <article class="usluga-kartica">
+                    <div class="usluga-broj">02 / DOKUMENTACIJA</div>
+                    <h3>Priprema prijava</h3>
+                    <p>
+                        Pomoć pri pripremi različitih prijava i
+                        potrebne dokumentacije za njemačke institucije
+                        i organizacije.
+                    </p>
+                </article>
+
+                <article class="usluga-kartica">
+                    <div class="usluga-broj">03 / PODRŠKA</div>
+                    <h3>Savjetovanje i upute</h3>
+                    <p>
+                        Objašnjavanje administrativnih postupaka,
+                        potrebnih dokumenata i koraka koje je potrebno
+                        poduzeti.
+                    </p>
+                </article>
+
+                <article class="usluga-kartica">
+                    <div class="usluga-broj">04 / ZAVRŠETAK</div>
+                    <h3>Provjera i slanje prijava</h3>
+                    <p>
+                        Pomoć pri završnoj provjeri dokumentacije,
+                        kompletiranju prijave i pripremi za slanje
+                        nadležnoj instituciji.
+                    </p>
+                </article>
+
+                <article class="usluga-kartica">
+                    <div class="usluga-broj">05 / INDIVIDUALNO</div>
+                    <h3>Osobna administrativna pomoć</h3>
+                    <p>
+                        Individualan pristup vašoj situaciji i pomoć
+                        prilagođena vašim potrebama i konkretnom problemu.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="kontakt">
+            <h2>Kontakt</h2>
+
+            <p>
+                Trebate pomoć ili imate dodatnih pitanja?
+                Slobodno me kontaktirajte!
+            </p>
+
+            <p>
+                <strong>E-mail:</strong>
+                <a href="mailto:vas@email.com">vas@email.com</a>
+            </p>
+
+            <p><strong>Telefon:</strong> +49 XXX XXXXXXX</p>
+            <p><strong>WhatsApp:</strong> +49 XXX XXXXXXX</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            &copy; 2026 Pomoć i podrška u Njemačkoj.
+            Sva prava pridržana.
+        </p>
+    </footer>
+
+    <script>
+        const kontaktBtn = document.getElementById("kontaktBtn");
+        const kontaktPopup = document.getElementById("kontaktPopup");
+        const zatvoriPopup = document.getElementById("zatvoriPopup");
+
+        kontaktBtn.addEventListener("click", function () {
+            kontaktPopup.classList.add("aktivan");
+            kontaktPopup.setAttribute("aria-hidden", "false");
+            kontaktBtn.style.display = "none";
+        });
+
+        zatvoriPopup.addEventListener("click", function () {
+            kontaktPopup.classList.remove("aktivan");
+            kontaktPopup.setAttribute("aria-hidden", "true");
+            kontaktBtn.style.display = "inline-block";
+        });
+    </script>
+</body>
+</html>
